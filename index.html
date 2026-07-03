@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>TastyBites</title>
+</head>
+<body>
+<header class="cabecalho-principal">
+  <div class="logo">TastyBites</div>
+  
+  <nav class="navegacao-principal">
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li class="nav-item-dropdown">
+      <a href="#" id="btn-categorias">Categorias</a>
+      <ul id="menu-categorias" class="dropdown-list">
+        <li><a href="#">Vegetariana</a></li>
+        <li><a href="#">Sobremesas</a></li>
+        <li><a href="#">Pratos Rápidos</a></li>
+        <li><a href="#">Carnes</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Artigos</a></li>
+    <li><a href="#">Comunidade</a></li>
+  </ul>
+</nav>
+
+  <div class="barra-pesquisa">
+    <input type="text" placeholder="Buscar receitas...">
+    <button type="button">Buscar</button>
+  </div>
+</header>
+
+<main class="conteudo-principal">
+  <section class="destaques-semana">
+    <h2>Receitas Populares</h2>
+    
+    <div class="grid-destaques">
+      <article class="card-receita destaque-primario">
+        <div class="metadados">
+          <h3>Macarronada</h3>
+          <img src="/macarronada.jpg" alt="Macarronada" width="430vh" height="320vh">
+          <p>40 min • Prato Principal</p>
+        </div>
+      </article>
+
+      <article class="card-receita destaque-secundario">
+        <div class="metadados">
+          <h3>Torta de Maçã</h3>
+          <img src="/tortademaca.jfif" alt="Torta de Maça" width="150vh" height="110vh">
+          <p>60 min • Sobremesa</p>
+        </div>
+      </article>
+
+      <article class="card-receita destaque-secundario">
+        <div class="metadados">
+          <h3>Salada </h3>
+          <p>15 min • Entrada</p>
+        </div>
+      </article>
+    </div>
+  </section>
+<!--
+  <section class="categorias-culinaria">
+  <h2>Explore por Categorias</h2>
+  
+  <div class="grid-categorias">
+    <a href="#" class="card-categoria">
+      <span class="icone">🥗</span> <h3>Vegetariana</h3>
+    </a>
+    
+    <a href="#" class="card-categoria">
+      <span class="icone">🍰</span>
+      <h3>Sobremesas</h3>
+    </a>
+    
+    <a href="#" class="card-categoria">
+      <span class="icone">⏱️</span>
+      <h3>Pratos Rápidos</h3>
+    </a>
+    
+    <a href="#" class="card-categoria">
+      <span class="icone">🥩</span>
+      <h3>Carnes</h3>
+    </a>
+  </div>
+</section>-->
+</main>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+  const btnCategorias = document.getElementById('btn-categorias');
+  const menuCategorias = document.getElementById('menu-categorias');
+
+  // Trava de segurança: interrompe o script se os elementos não existirem na página
+  if (!btnCategorias || !menuCategorias) return;
+
+  // Alterna o menu ao clicar no botão
+  btnCategorias.addEventListener('click', (event) => {
+    event.preventDefault();
+    menuCategorias.classList.toggle('ativo');
+  });
+
+  // Fecha o menu ao clicar fora
+  document.addEventListener('click', (event) => {
+    // O método closest() verifica se o alvo do clique está dentro da classe .nav-item-dropdown.
+    // Se não estiver (retorna null), removemos a classe ativo do menu.
+    if (!event.target.closest('.nav-item-dropdown')) {
+      menuCategorias.classList.remove('ativo');
+    }
+  });
+});
+  </script>
+</body>
+</html>

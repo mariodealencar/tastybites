@@ -1,0 +1,304 @@
+/* Variáveis globais */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  /* Paleta de Cores */
+  --vermelho-vibrante: #e53e3e;
+  --marrom-claro: #b5835a;
+  --marrom-fundo: #6c584c;
+  --amarelo-accent: yellow;
+  --branco: #ffffff;
+  --cinza-claro: #f7fafc;
+  
+  /* Tipografia */
+  --fonte-titulos: 'Playfair Display', serif;
+  --fonte-corpo: 'Noto Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  background-color: var(--cinza-claro);
+  height: 100vh;
+  display: flexbox;
+  justify-content: center;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulos);
+  color: var(--marrom-fundo);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.cabecalho-principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--branco);
+  border-bottom: 2px solid var(--cinza-claro);
+}
+
+.logo {
+  font-family: var(--fonte-titulos);
+  font-size: 2rem;
+  color: var(--vermelho-vibrante);
+  font-weight: 700;
+}
+
+
+/* O seletor > aplica o estilo APENAS à lista principal (Home, Categorias, etc) */
+.navegacao-principal > ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navegacao-principal a {
+  text-decoration: none;
+  color: var(--marrom-fundo);
+  font-weight: 600;
+  transition: color 0.2s ease-in-out;
+}
+
+.navegacao-principal a:hover {
+  color: var(--vermelho-vibrante);
+}
+
+
+.barra-pesquisa {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.barra-pesquisa input {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--marrom-claro);
+  border-radius: 4px;
+  font-family: var(--fonte-corpo);
+  outline: none;
+}
+
+.barra-pesquisa input:focus {
+  border-color: var(--vermelho-vibrante);
+}
+
+.barra-pesquisa button {
+  padding: 0.5rem 1rem;
+  background-color: var(--vermelho-vibrante);
+  color: var(--branco);
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.barra-pesquisa button:hover {
+  background-color: #c52b2b; 
+}
+
+.conteudo-principal {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.destaques-semana h2 {
+  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+}
+
+.grid-destaques {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 200px 200px;
+  gap: 1.5rem;
+}
+
+.card-receita {
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  border: 1px solid var(--marrom-claro);
+  background-color: var(--marrom-fundo);
+  background-size: cover;
+  background-position: center;
+}
+
+.metadados {
+  width: 100%;
+  background: linear-gradient(to top, rgba(108, 88, 76, 0.9), transparent);
+  padding-top: 2rem;
+}
+
+.card-receita h3 {
+  color: var(--branco);
+  font-family: var(--fonte-titulos);
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.card-receita p {
+  color: var(--cinza-claro);
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.destaque-primario {
+  grid-row: 1 / 3;
+  grid-column: 1 / 2;
+  background-color: var(--vermelho-vibrante);
+}
+
+.destaque-secundario {
+  grid-column: 2 / 3;
+}
+
+
+.categorias-culinaria {
+  margin-top: 3rem;
+}
+
+.categorias-culinaria h2 {
+  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+}
+
+.grid-categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-categoria {
+  background-color: var(--branco);
+  border: 1px solid var(--marrom-claro);
+  border-radius: 8px;
+  padding: 2rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--marrom-fundo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-categoria:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(108, 88, 76, 0.1);
+  border-color: var(--vermelho-vibrante);
+}
+
+.card-categoria .icone {
+  font-size: 2.5rem;
+}
+
+.card-categoria h3 {
+  margin: 0;
+  font-family: var(--fonte-corpo);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--marrom-fundo);
+}
+
+/* Posicionamento do contêiner para o dropdown ficar alinhado a ele */
+.nav-item-dropdown {
+  position: relative;
+}
+
+/* Estilo base do menu suspenso (oculto por padrão) */
+.dropdown-list {
+  display: none;
+  position: absolute;
+  top: 100%; /* Posiciona logo abaixo do botão */
+  left: 0;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  min-width: 160px;
+  z-index: 1000;
+  border-radius: 4px;
+}
+
+.dropdown-list li {
+  width: 100%;
+  margin: 0;
+  display: block; 
+}
+
+.dropdown-list li a {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 20px; /* Ajuste o espaçamento conforme necessário */
+}
+
+.dropdown-list li a:hover {
+  background-color: #f5f5f5;
+}
+
+
+.dropdown-list.ativo {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estado inicial da animação para os itens da lista */
+.dropdown-list.ativo li {
+  opacity: 0;
+  animation: descerDropdown 0.3s ease-out forwards;
+}
+
+/* Escalonamento dos atrasos (cascata) */
+.dropdown-list.ativo li:nth-child(1) { animation-delay: 0.05s; }
+.dropdown-list.ativo li:nth-child(2) { animation-delay: 0.10s; }
+.dropdown-list.ativo li:nth-child(3) { animation-delay: 0.15s; }
+.dropdown-list.ativo li:nth-child(4) { animation-delay: 0.20s; }
+
+/* Definição do movimento da animação */
+@keyframes descerDropdown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+    .cabecalho-principal {
+         display: flex;
+}
+  .grid-destaques {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  
+  .destaque-primario {
+    grid-row: auto;
+    grid-column: auto;
+    height: 300px;
+  }
+}
